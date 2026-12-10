@@ -1,16 +1,10 @@
-# Current limitations and Phase II opportunities
+# Current limitations
 
-## Phase I limitations
-- Dialogue understanding is rule-based and supports a deliberately small set of phrases and categories.
-- State is held in Streamlit session state and is not durable across sessions or devices.
-- There is no bank integration, external transaction import, or real payment action.
-- Amounts are user-entered; the system does not verify financial records.
-- The tool provides arithmetic summaries only and does not provide regulated financial, tax, credit, or investment advice.
-- No multilingual support or LLM/RAG integration is included in this Phase I baseline.
-
-## Possible Phase II extensions
-- Add persistent, user-consented storage and exportable monthly summaries.
-- Add a more robust intent/slot parser and multilingual support.
-- Add retrieval over a curated budgeting FAQ with source citations.
-- Add explainable spending trends and configurable budget thresholds.
-- Add privacy, retention, deletion, and access-control tests before storing sensitive information.
+- Natural-language understanding is local and deterministic (phrase scoring, aliases and regular-expression slot extraction), not an LLM or trained neural intent model.
+- The supported intent and category vocabularies are finite; unfamiliar phrasing can still require clarification.
+- Amount extraction supports numeric values, commas, decimals, `k`, thousand and lakh/lac suffixes; it does not interpret arbitrary number words such as “five hundred”.
+- A correction updates the latest transaction matching the named category. It does not yet support selecting an older transaction by date or merchant.
+- Conversation follow-up state is held in Streamlit session state; the financial records persist in local SQLite.
+- Forecasting is a simple month-to-date run-rate estimate, not a trained predictive model.
+- The demo uses a single local profile and is not production-ready for multi-user use.
+- No bank connection, payment initiation or regulated financial advice is provided.

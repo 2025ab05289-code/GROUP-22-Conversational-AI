@@ -1,10 +1,15 @@
 flowchart TD
-    U[User] --> UI[Streamlit Chat UI]
-    UI --> DM[Dialogue Manager]
-    DM --> V[Input Validators]
-    DM <--> C[Session Context Manager]
-    DM --> B[Budget Calculator]
-    B --> DM
-    DM --> R[Response Generator]
-    R --> UI
-    C --> S[(Streamlit Session State)]
+  U[User natural-language message] --> UI[Streamlit Chat + Dashboard]
+  UI --> ORCH[Conversation Service + Dialogue State]
+  ORCH --> NORM[Text Normalization]
+  NORM --> INTENT[Phrase-based Intent Detection]
+  NORM --> SLOTS[Amount + Category Extraction]
+  INTENT --> ORCH
+  SLOTS --> VALID[Deterministic Validation]
+  VALID --> ORCH
+  ORCH --> RULES[Budget Rules, Corrections, Goals and Limits]
+  RULES --> DB[(SQLite Persistence)]
+  DB --> INS[Analytics and Run-rate Forecast]
+  INS --> ORCH
+  ORCH --> CLARIFY[Clarification / Response Generation]
+  CLARIFY --> UI

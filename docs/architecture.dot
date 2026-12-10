@@ -1,19 +1,19 @@
-digraph BudgetAssistant {
-  rankdir=TB; graph [fontname="Helvetica", bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.45"];
-  node [shape=box, style="rounded,filled", fillcolor="#eef4ff", color="#4776b8", fontname="Helvetica", fontsize=10, margin="0.16,0.10"];
-  edge [color="#526579", arrowsize=0.75];
-  user [label="User"];
-  ui [label="Streamlit Chat UI"];
-  dm [label="Dialogue Manager\n(intent/rule handling)"];
-  val [label="Input Validators"];
-  ctx [label="Context Manager\n(income, expenses, pending field)"];
-  calc [label="Budget Calculator\n(total, savings, savings rate)"];
-  state [shape=cylinder, label="Streamlit Session State", fillcolor="#f1f8ee", color="#5a9650"];
-  resp [label="Response Generator"];
-  user -> ui -> dm;
-  dm -> val;
-  dm -> ctx [dir=both];
-  ctx -> state [dir=both];
-  dm -> calc -> dm;
-  dm -> resp -> ui;
+digraph SmartFin {
+  rankdir=TB;
+  user [label="User natural-language message"];
+  ui [label="Streamlit Chat + Dashboard"];
+  orch [label="Conversation Service + Dialogue State"];
+  norm [label="Text Normalization"];
+  intent [label="Phrase-based Intent Detection"];
+  slots [label="Amount + Category Extraction"];
+  valid [label="Deterministic Validation"];
+  rules [label="Budget Rules, Corrections, Goals and Limits"];
+  db [shape=cylinder,label="SQLite Persistence"];
+  ins [label="Analytics and Run-rate Forecast"];
+  response [label="Clarification / Response Generation"];
+  user -> ui -> orch -> norm;
+  norm -> intent -> orch;
+  norm -> slots -> valid -> orch;
+  orch -> rules -> db -> ins -> orch;
+  orch -> response -> ui;
 }
