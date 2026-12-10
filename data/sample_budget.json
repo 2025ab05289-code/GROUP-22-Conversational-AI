@@ -1,0 +1,11 @@
+{
+  "description": "Synthetic demonstration budget. No real personal financial data.",
+  "monthly_income": 80000,
+  "expenses": {
+    "rent": 15000,
+    "food": 8000,
+    "transport": 4000,
+    "utilities": 3000,
+    "shopping": 5000
+  }
+}

@@ -1,0 +1,10 @@
+flowchart TD
+    U[User] --> UI[Streamlit Chat UI]
+    UI --> DM[Dialogue Manager]
+    DM --> V[Input Validators]
+    DM <--> C[Session Context Manager]
+    DM --> B[Budget Calculator]
+    B --> DM
+    DM --> R[Response Generator]
+    R --> UI
+    C --> S[(Streamlit Session State)]
